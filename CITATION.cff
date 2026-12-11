@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these data, please cite them as below."
+type: dataset
+title: "Disputation Networks at the Universities of Jena and Wittenberg, 1565–1785"
+version: "2026-12"
+date-released: "2026-12-11"
+authors:
+  - family-names: "Chatterjee"
+    given-names: "Jacob Donald"
+    affiliation: "New College, Oxford"
+license: "CC-BY-4.0"
+abstract: "Academic disputations printed at the universities of Wittenberg and Jena, 1565–1785, with praesides, respondents, faculties, printers, VD16, VD17 and VD18 numbers and links to digitised copies, compiled from VD16, VD17, VD18 and the K10plus union catalogue."
+keywords:
+  - "academic disputations"
+  - "University of Wittenberg"
+  - "University of Jena"
+  - "Lutheran orthodoxy"
+  - "VD16"
+  - "VD17"
+  - "VD18"
+  - "prosopography"

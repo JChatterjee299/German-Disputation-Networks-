@@ -1,20 +1,20 @@
 {
  "built": "2026-12-11",
- "disputations": 34773,
- "wittenberg": 19750,
- "jena": 15023,
- "with_vd": 28756,
- "with_vd16": 1396,
- "with_vd17": 18033,
- "with_vd18": 9766,
- "people": 43044,
- "people_gnd": 21626,
- "digitised": 22057,
+ "disputations": 30605,
+ "wittenberg": 17315,
+ "jena": 13290,
+ "with_vd": 25883,
+ "with_vd16": 1366,
+ "with_vd17": 17474,
+ "with_vd18": 7615,
+ "people": 42140,
+ "people_gnd": 21276,
+ "digitised": 21370,
  "k10plus_records": 115332,
  "harvest_records": 196401,
  "harvested": "2026-12-11",
- "review": 250,
- "reprints": 974,
+ "review": 252,
+ "reprints": 426,
  "years": [
   1565,
   1785
@@ -24,43 +24,43 @@
    "file": "disputations-1565-1600.json",
    "from": 1565,
    "to": 1600,
-   "records": 2043
+   "records": 1907
   },
   {
    "file": "disputations-1601-1630.json",
    "from": 1601,
    "to": 1630,
-   "records": 6346
+   "records": 6013
   },
   {
    "file": "disputations-1631-1660.json",
    "from": 1631,
    "to": 1660,
-   "records": 5930
+   "records": 5503
   },
   {
    "file": "disputations-1661-1690.json",
    "from": 1661,
    "to": 1690,
-   "records": 9114
+   "records": 8116
   },
   {
    "file": "disputations-1691-1720.json",
    "from": 1691,
    "to": 1720,
-   "records": 6285
+   "records": 5001
   },
   {
    "file": "disputations-1721-1750.json",
    "from": 1721,
    "to": 1750,
-   "records": 3306
+   "records": 2588
   },
   {
    "file": "disputations-1751-1785.json",
    "from": 1751,
    "to": 1785,
-   "records": 1749
+   "records": 1477
   }
  ]
 }

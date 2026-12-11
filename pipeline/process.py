@@ -482,20 +482,25 @@ def tkey(r):
 
 # Evidence that two records with similar titles describe different disputations: different ordinal numbers
 # ('Disputatio quinta' / 'Disputatio nona', 'partis quartae' / 'partis sextae'), or different respondents.
-ORD_STEM = {'prim': 1, 'secund': 2, 'terti': 3, 'quart': 4, 'quint': 5, 'sext': 6, 'septim': 7, 'octau': 8, 'non': 9, 'decim': 10,
+ORD_STEM = {'prim': 1, 'secund': 2, 'secun': 2, 'terti': 3, 'quart': 4, 'quint': 5, 'sext': 6, 'septim': 7, 'octau': 8, 'non': 9, 'decim': 10,
             'undecim': 11, 'duodecim': 12, 'uicesim': 20, 'uigesim': 20, 'tricesim': 30, 'trigesim': 30,
             'ultim': 999, 'postrem': 999, 'nouissim': 999}     # 'Disputatio ultima' is not 'Disputatio XVI'
 ORD_STEMS = sorted(ORD_STEM, key=len, reverse=True)
 ORD_TENS = r'(?:decim|uicesim|uigesim|tricesim|trigesim)(?:a|ae|am|us|i|o)'
 ORD_ANY = r'(?:' + '|'.join(ORD_STEMS) + r')(?:a|ae|am|us|i|o)'
 ORD_WORD = r'(?:' + ORD_TENS + r'\s*' + ORD_ANY + r'|' + ORD_ANY + r'\s*' + ORD_TENS + r'|' + ORD_ANY + r')'   # 'decima quinta', 'quinta decima'
-ORD_KEYWORD = r'(disputatio|disputationis|disputationem|disputat|disput|disp|exercitatio|exercitationis|partis|pars|parte|libri|lib|liber|libro)'
+ORD_KEYWORD = r'(disputatio|disputationis|disputationem|disputationum|disputat|disput|disp|dissertatio|dissertationis|dissertationem|' \
+              r'dissertatione|dissertationum|dissert|diss|exercitatio|exercitationis|exercitationum|exetasis|partis|pars|parte|libri|lib|liber|libro|' \
+              r'decas|decadis|decade|centuria|centuriae|dom|domin|dominica|dominicae|missus)'
 ORD_NUM = r'(\d{1,3}|[iuxlc]{1,7}|' + ORD_WORD + r')'
 ORD_AFTER = re.compile(r'\b' + ORD_KEYWORD + r'\s+(?:(?!' + ORD_TENS + r'|' + ORD_ANY + r'|de\b|ex\b|in\b|ad\b|pro\b|super\b|quae\b|qua\b|cum\b|et\b)[a-z]{4,}\s+(?=(?:' + ORD_WORD + r'|[iuxlc]{1,7}|\d{1,3})\b))?'
                        + ORD_NUM + r'(?:\s+(?:et\s+)?(?=ultim|postrem|nouissim)' + ORD_NUM
                        + r'|\s+et\s+' + ORD_NUM + r')?\b')     # 'Disputatio XVI et ultima', 'Disputatio XXIIII & ultima'
 ORD_BEFORE = re.compile(r'\b(' + ORD_WORD + r')(?:\s+et\s+(' + ORD_WORD + r'))?\s+' + ORD_KEYWORD + r'\b')  # 'Tertia et ultima disputatio'
-ORD_KEY = {'partis': 'p', 'pars': 'p', 'parte': 'p', 'libri': 'l', 'lib': 'l', 'liber': 'l', 'libro': 'l'}
+ORD_KEY = {'partis': 'p', 'pars': 'p', 'parte': 'p', 'libri': 'l', 'lib': 'l', 'liber': 'l', 'libro': 'l',
+           'decas': 'x', 'decadis': 'x', 'decade': 'x', 'centuria': 'y', 'centuriae': 'y',
+           'dom': 'g', 'domin': 'g', 'dominica': 'g', 'dominicae': 'g'}     # 'Decas tertia', 'Evangelium Dom. XXII. post Trinit.'
+ORD_KEYS = ('d', 'p', 'l', 'e', 'n', 'x', 'y', 'g')
 
 def roman(s):
     v = {'i': 1, 'u': 5, 'x': 10, 'l': 50, 'c': 100, 'd': 500, 'm': 1000}
@@ -586,7 +591,7 @@ def conflict(A, B):
     """True when two groups of catalogue records evidently describe different disputations."""
     a_all, a_sec, a_main, a_ord, a_oth = A
     b_all, b_sec, b_main, b_ord, b_oth = B
-    if any(a_ord.get(k) and b_ord.get(k) and not (a_ord[k] & b_ord[k]) for k in ('d', 'p', 'l', 'e', 'n')):
+    if any(a_ord.get(k) and b_ord.get(k) and not (a_ord[k] & b_ord[k]) for k in ORD_KEYS):
         return True
     # a part number ('¶ [2] ¶') against a disputation number ('Themata disputationis primae')
     for x_ord, y_ord in ((a_ord, b_ord), (b_ord, a_ord)):
@@ -732,6 +737,10 @@ MANUAL = {
     '567729486': 'no',   # Confessio fidei ... Carolo V. exhibita (1598): the Augsburg Confession
     '568064453': 'no',   # De peccato originis scripta quaedam contra Manichaeorum delirium (1571): polemical writings
     '567677419': 'no',   # In nuptias ... Abeli Strasburgi (1579): wedding verse
+    '1148209875': 'no', '536287090': 'no',   # Meisner, Tractatus de descensu Christi ad inferos (1663): a treatise
+    '147140439': 'no',   # Arumaeus, De Romani teuton. imperii vicariatu (1619), reprinted in a collected edition of 1733
+    '591721104': 'no',   # Wernsdorf, Disputationes academicae, vol. I (1736): a collected volume
+    '1120923700': 'no',  # Michael Walther, Demonstratio quod religio Lutherana sit vera (1750), edited by Biehler: a text edition
 }
 ORATION = re.compile(r'\b(oratio|orationes|actus|actu|declamatio|panegyric\w*|carmen|carmina|elegia|epiced\w*|epithalam\w*|hymnus|ecloga|idyll\w*|propempticon|poema\w*|historia)\b')
 OR_GENRE = re.compile(r'(?<!\bde )(?<!\bex )\b(oratio|orationes|actus|declamatio|panegyric\w*|panegyris|carmen|carmina|elegia|'
@@ -979,10 +988,17 @@ def faculty_from_subject(t):
     return '', ''
 
 # ------------------------------------------------------------------ roles
-PR_MARK = re.compile(r'\b(praeside|praesidio|praesidente|praesidis|praeses|praes|praesidium|sub moderamine|moderatore|moderante|'
+PR_MARK = re.compile(r'\b(praeside|praesidio|praesidente|praesidis|praeses|praes|praesidium|sub moderamine|moderamine|moderatore|moderante|'
+                     r'sub umbone|sub tutela|sub tutamine|'
                      r'sub auspiciis|sub directione|directore|assidente|adsidente)\b')
-RS_PREFIX = re.compile(r'\b(respondente|respondens|resp|defendente|defendens|responsurus|defensurus|a et r|a r(?! s\b))\b')
-RS_PLURAL = re.compile(r'\b(respondentibus|respondentes|respondebunt|defendent|tuebuntur|defensuri|responsuri|edituri)\b')
+RS_PREFIX = re.compile(r'\b(respondentis partes|partes respondentis|respondente|respondens|resp|defendente|defendens|responsurus|'
+                       r'defensurus|a et r|a r(?! s\b))\b')
+SUBIECTA = re.compile(r'\bsubiect(?:a|ae|as|um|us|i)\s+ab?\b')     # 'publico examini subiecta a Iosepho Bergmann'
+# a doctorate or a chair after the name: 'Medicinae Doctor', 'I. U. D.', 'SS. Theol. D.', 'Prof. Publ.'
+GRADUATE = re.compile(r'\b(doctor|doct|licentiatus|licentiat|lic|professor|prof|adiunctus|adiunct)\b'
+                      r'|\b(i\s*u|u\s*i|theol|med|medic|iur)\s+d\b')
+RS_PLURAL = re.compile(r'\b(respondentibus|respondentes|respondebunt|defendent|tuebuntur|defensuri|responsuri|edituri|conabuntur|'
+                       r'studebunt)\b')
 RS_PRESENT = re.compile(r'\b(defendit|defendunt|respondit|tuetur|tuentur|propugnat|suscipit|adfero|affero|offero|defendo)\b')
 RS_VERB = re.compile(r'\b(respondebit|respondere|defendet|defendere|defendendam|defendendas|defendendum|defendendo|tuendo|tuebitur|tueri|conabitur|'
                      r'conabuntur|propugnabit|propugnando|sustinebit|suscepit|examinandas|examinandam|disputandas|disputandam|uentilandas|'
@@ -1005,10 +1021,15 @@ def positions(name, text):
     if len(pref) < 3:
         return []
     toks = [(m.start(), mnorm(m.group(0)), m.group(0)) for m in re.finditer(r'\b\w+', text)]
-    forename_before = lambda i: fn and any(fcanon(t)[:3] == fn[:3] for _, t, _ in toks[max(0, i - 3):i])
+    def fore_ok(t):
+        c = fcanon(t)
+        # 'Ioh.' for Johann, 'Chr.' for Christoph, 'Jac.' for Jacob: an abbreviated forename agrees in its first letters
+        return c[:3] == fn[:3] or (len(t) <= 4 and len(c) >= 2 and fn.startswith(c[:2]))
+    forename_before = lambda i: fn and any(fore_ok(t) for _, t, _ in toks[max(0, i - 3):i])
     out = []
     for i, (pos, w, _) in enumerate(toks):
-        if not w.startswith(pref):
+        # 'Strvvii' reads as 'strwii' once 'vv' is taken for 'w' ('VVittebergensis'): try it as 'struuii' as well
+        if not (w.startswith(pref) or ('w' in w and w.replace('w', 'uu').startswith(pref))):
             continue
         if len(pref) >= 5 or forename_before(i):
             out.append(pos)
@@ -1023,17 +1044,29 @@ def positions(name, text):
         hit = (len(raw) >= 4 and rw.startswith(raw[:6])) or (len(sk) >= 4 and len(rw) >= 5 and skeleton(LATIN_END.sub('', w)) == sk)
         if hit and (len(raw) >= 5 or forename_before(i)):
             out.append(pos)
+        elif len(sk) == 3 and len(rw) >= 5 and skeleton(LATIN_END.sub('', w)) == sk and forename_before(i):
+            out.append(pos)         # 'Policarpo Lysero' for Leyser, with the forename to confirm it
     return out
 
 def match_person(namestr, people):
     toks = [mnorm(t) for t in ntext(namestr).split()]
+    hits = []
     for i, e in enumerate(people):
         pref, fn = name_prefixes(e['name'])
         if len(pref) < 3:
             continue
-        if any(t.startswith(pref) for t in toks) and (len(pref) >= 5 or not fn or any(fcanon(t)[:3] == fn[:3] for t in toks)):
-            return i
-    return None
+        if any(t.startswith(pref) for t in toks):
+            fore = bool(fn) and any(fcanon(t)[:3] == fn[:3] for t in toks)
+            if len(pref) >= 5 or not fn or fore:
+                hits.append((i, pref, fore))
+    if not hits:
+        return None
+    namesakes = [h for h in hits if h[1] == hits[0][1]]
+    if len(namesakes) > 1:
+        # two men of one surname ('[Praes.]: Jacob Welsen. [Resp.]: Israel Welsen'): the forename decides
+        fore = [h[0] for h in namesakes if h[2]]
+        return fore[0] if len(fore) == 1 else None
+    return hits[0][0]
 
 def bracket_roles(raw, people):
     """Role statements that cataloguers add in square brackets: '[Präs.:] N.N.', 'N.N. [Resp.]'."""
@@ -1058,15 +1091,88 @@ def title_votes(people, text):
     # two people of one surname ('Nicolai Reusneri' and 'Bartholomeo Reusnero'): a position counts for the one whose
     # forename stands before it, where either's does
     toks = [(m.start(), m.group(0)) for m in re.finditer(r'\b\w+', text)]
+    def fore_ok(t, fn):
+        c = fcanon(t)
+        return c[:3] == fn[:3] or (len(t) <= 4 and len(c) >= 2 and fn.startswith(c[:2]))     # 'Io. Friderico'
     def fore_at(i, pos):
         fn = name_prefixes(people[i]['name'])[1]
         k = next((j for j, (p, _) in enumerate(toks) if p == pos), None)
-        return bool(fn) and k is not None and any(fcanon(t)[:3] == fn[:3] for _, t in toks[max(0, k - 3):k])
+        return bool(fn) and k is not None and any(fore_ok(t, fn) for _, t in toks[max(0, k - 3):k])
     shared = collections.Counter(p for ps in occ.values() for p in set(ps))
     for i in occ:
         keep = [p for p in occ[i] if shared[p] < 2 or fore_at(i, p) or not any(fore_at(j, p) for j in occ if j != i and p in occ[j])]
         occ[i] = keep
     votes = collections.defaultdict(set)
+    # a name that a respondent formula governs ('respondente Martino Nordano') is not the praeses, and the praeses is
+    # not looked for beyond the next respondent formula ('praeside Ioh. Andr. Danzio publice sistit Iacobus Velten').
+    # 'A. R.' follows the name it belongs to, and 'de a. r. d.' is a citation of the Digest title
+    rs_prefix = [m for m in RS_PREFIX.finditer(text) if m.group(0) not in ('a r', 'a et r')]
+    rs_marks = sorted([m.start() for m in rs_prefix] + [m.start() for m in RS_PLURAL.finditer(text)]
+                      + [m.start() for m in RS_VERB.finditer(text)])
+    # a forename in the genitive that is also a man's surname ('sub praesidio Dn. M. Caspari Posneri ... exponit
+    # Iohannes Iacobus Caspari'): the position belongs to the praeses's forename, not to the respondent Caspari
+    for j in occ:
+        fnj = name_prefixes(people[j]['name'])[1]
+        for q in (occ[j] if fnj else []):
+            k = next((x for x, (p, _) in enumerate(toks) if p == q), None)
+            for p, t in (toks[max(0, k - 2):k] if k is not None else []):
+                if fcanon(t)[:3] == fnj[:3]:
+                    for i in occ:
+                        if i != j and p in occ[i]:
+                            occ[i] = [x for x in occ[i] if x != p]
+    def first_after(pos, window):
+        """The man named next after a formula; none where two of one surname share the place and no forename decides."""
+        best = None
+        for i, ps in occ.items():
+            for p in ps:
+                if 0 <= p - pos <= window and (best is None or p - pos < best[1]):
+                    best = (i, p - pos)
+        if best is None:
+            return None
+        at = pos + best[1]
+        holders = [i for i, ps in occ.items() if at in ps]
+        if len(holders) > 1:
+            by_fore = [i for i in holders if fore_at(i, at)]
+            return by_fore[0] if len(by_fore) == 1 else None
+        return best[0]
+    pr_before = lambda pos: any(m.start() < pos for m in PR_MARK.finditer(text))
+    rs_after = lambda pos: any(m.start() > pos for m in rs_prefix)
+    rs_governed = set()
+    for m in rs_prefix:
+        i = first_after(m.end(), 60)        # the man the formula names: 'respondente Martino Nordano'
+        if i is not None:
+            rs_governed.add(i)
+    # 'a' or 'ab' with a man's forename and name, after another man presides, names the author and respondent ('...
+    # adiuncto, a Luca de Linda, N. P. A. R.'); not 'D. O. M. A. sub praesidio Iohannis Scharffii'
+    allowed = ('m', 'mag', 'dn', 'd', 'de', 'von', 'van', 'a', 'ab', 'io', 'ioh', 'joh')
+    # not the man a praeses formula names ('praeside Davide Rungio defendet Thomas Wegelinus, a Davide Rungio')
+    pr_named = {first_after(m.end(), 60) for m in PR_MARK.finditer(text)} - {None}
+    for i, ps in occ.items():
+        if i in pr_named:
+            continue
+        fni = name_prefixes(people[i]['name'])[1]
+        for p in ps:
+            mm = re.search(r'\b(a|ab)\s+((?:\w+\s+){1,3})$', text[max(0, p - 30):p])
+            words = mm.group(2).split() if mm else []
+            if fni and any(fore_ok(t, fni) for t in words) and pr_before(p) and not rs_after(p) \
+               and all(fore_ok(t, fni) or t in allowed or mnorm(t)[:4] in FORENAME_PREF for t in words):
+                rs_governed.add(i)
+                votes[i] |= {'respondent', 'named-respondent'}
+    # 'publico examini subiecta a Iosepho Bergmann' after 'sub praesidio ...' names the respondent; 'syzetesei subiecta
+    # a M. Zacharia Sommero ... respondente Michaele Crowelio', with the respondent named after it, the praeses
+    sub_praeses = []
+    for m in SUBIECTA.finditer(text):
+        i = first_after(m.end(), 80)
+        if i is None:
+            continue
+        if rs_after(m.end()):
+            sub_praeses.append(i)
+        elif pr_before(m.start()):
+            rs_governed.add(i)
+            votes[i] |= {'respondent', 'named-respondent'}
+    def stop_after(pos):
+        nxt = next((s for s in rs_marks if s >= pos), None)
+        return 130 if nxt is None else max(0, min(130, nxt - pos))
     def nearest(pos, window, after=True, exclude=()):
         best = None
         for i, ps in occ.items():
@@ -1082,19 +1188,30 @@ def title_votes(people, text):
         sub_before = text[max(0, m.start() - 6):m.start()].strip().endswith('sub')
         following = text[m.end():m.end() + 8].split()[:1]
         preceding = text[max(0, m.start() - 8):m.start()].split()[-1:]
-        if (preceding and preceding[0] in ('ipso', 'eodem')) or (following and following[0] in ('ipso', 'eodem')):
-            continue        # 'quem ipso praeside', 'praeside eodem': the author named at the head presides
+        if (preceding and preceding[0] in ('ipso', 'eodem', 'eiusdem')) or (following and following[0] in ('ipso', 'eodem')):
+            continue        # 'quem ipso praeside', 'praeside eodem', 'sub eiusdem praesidio': the author named at the head presides
         if w == 'praeses' and following and following[0] in ('et', 'ac', 'atque'):
             i = nearest(m.start(), 90, after=False)       # 'M. Michael Christianus Tieroff, Praeses, et ...'
             if i is not None:
                 votes[i].add('praeses')
                 continue
-        after = nearest(m.end(), 130)
-        before = nearest(m.start(), 50, after=False)
+        if w == 'praeses':
+            # 'M. Iacobus Christophorus Roth praeses, Ioachimus Hildebrandus respondens Sulisburgo-Palatinus': both
+            # words follow the names, so the praeses is the man before the word
+            nxt = RS_PREFIX.search(text, m.end())
+            if nxt and nxt.group(0) == 'respondens' and nxt.start() - m.end() < 90 and first_after(nxt.end(), 40) is None \
+                    and first_after(m.end(), nxt.start() - m.end()) is not None:
+                # not 'Respondens M. Simon Fridericus Frenzelius, Praeses Iohannes Deutschmann, et Respondens proponent'
+                i = nearest(m.start(), 90, after=False, exclude=rs_governed)
+                if i is not None:
+                    votes[i].add('praeses')
+                    continue
+        after = nearest(m.end(), stop_after(m.end()), exclude=rs_governed)
+        before = nearest(m.start(), 50, after=False, exclude=rs_governed)
         if w in ('praesidio', 'praesidis', 'praesidium') and not sub_before:
             # 'D. Ludovici Person praesidio', 'Dn. Ioannis Stromeri IC. P.P. et Facultatis Iuridicae Ordinarii
             # digniss. praesidio': the genitive, with the praeses's titles, before the noun
-            before = nearest(m.start(), 90, after=False)
+            before = nearest(m.start(), 90, after=False, exclude=rs_governed)
         if w == 'praesidente' and nearest(m.end(), 30) is not None:
             i = nearest(m.end(), 30)       # 'praesidente Leopoldo Hakelmanno'
         elif w in ('praesidio', 'praesidente', 'praesidis', 'praesidium') and not sub_before and before is not None:
@@ -1105,7 +1222,44 @@ def title_votes(people, text):
             i = after             # 'praeside Aegidio Hunnio', 'sub praesidio Ioannis Iessenii'
         if i is not None:
             votes[i].add('praeses')
+    if not any('praeses' in v for v in votes.values()):
+        for i in sub_praeses:
+            if i not in rs_governed:
+                votes[i].add('praeses')
+                break
     pr = {i for i, v in votes.items() if 'praeses' in v}
+    # 'publica ventilatione examinandam sistunt M. Georgius Ieremias Hoffmannus Altorff. Nor., Andreas Heinsius Plau.
+    # Marchicus': where no formula names the praeses, a master named first after the verb, with a student after him
+    # (his forename, and nothing else, between), presides, and the student responds. Not where a praeses formula stands
+    # with the name left out ('Praeside ... tueri conabuntur M. Iohannes Huckenshafen & Nicolaus Dethlevus'), nor after
+    # 'a respondentibus', nor where a respondent formula names another man
+    if not pr and not any(m.group(0) != 'sub auspiciis' for m in PR_MARK.finditer(text)):
+        triggers = [m for m in list(RS_VERB.finditer(text)) + list(RS_PLURAL.finditer(text)) + list(PROPOSER.finditer(text))
+                    if m.group(0) not in ('respondentibus', 'respondentes')]
+        for m in sorted(triggers, key=lambda m: m.start()):
+            x = first_after(m.end(), 60)
+            if x is None or x in rs_governed:
+                continue
+            px = min(p for p in occ[x] if p >= m.end())
+            lead = text[m.end():px].split()
+            if len(lead) > 6 or not any(t in ('m', 'mag', 'magister') for t in lead):
+                continue
+            nxt = [(p, j) for j, ps in occ.items() if j != x for p in ps if 0 < p - px <= 90]
+            if not nxt:
+                continue
+            py, y_ = min(nxt)
+            gap = text[px:py].split()[1:]
+            fny = name_prefixes(people[y_]['name'])[1]
+            if len(gap) > 8 or not fny or not any(fore_ok(t, fny) for t in gap[-3:]) \
+               or any(t in ('m', 'mag', 'magister', 'd', 'dn', 'dno', 'domino', 'patrono', 'praeses', 'praeside', 'resp',
+                            'respondens', 'respondente', 'auctor', 'autor') for t in gap):
+                continue
+            if any(r.start() > py and not (r.group(0) == 'respondens' and r.start() - py <= 60) for r in rs_prefix):
+                continue
+            votes[x].add('praeses')
+            votes[y_] |= {'respondent', 'named-respondent'}
+            pr.add(x)
+            break
     for m in RS_PREFIX.finditer(text):
         following = text[m.end():m.end() + 10].split()[:1]
         i = nearest(m.end(), 80, exclude=pr)
@@ -1258,6 +1412,8 @@ def assign_roles(people, raw, raws=()):
                 people[i]['role'], people[i]['basis'] = 'praeses', 'title'
                 has_pr = True
                 break
+    pr_voted = any('praeses' in v for v in votes.values())
+    pro_loco = re.search(r'\bpro loco\b', text)
     for i, v in sorted(votes.items()):
         e = people[i]
         v = v - {'named-respondent', 'plural-respondent', 'present-respondent', 'future-respondent', 'dedicator', 'disputant'}
@@ -1267,10 +1423,29 @@ def assign_roles(people, raw, raws=()):
             e['role'], e['basis'] = 'praeses', 'title'
             has_pr = True
         elif 'respondent' in v and 'praeses' not in v:
+            graduate = any(GRADUATE.search(text[p:p + 70]) for p in positions(e['name'], text))
+            if (pro_loco or graduate) and not pr_voted and not has_pr and i not in named and 'plural-respondent' not in votes[i] \
+                    and (named or len(votes) == 1):
+                # 'pro loco in eodem rite obtinendo publice defendet Io. Fridericus Cotta ... respondente Matth.
+                # Friderico Degmaiero': the man who disputes for his place in the faculty presides; so does a doctor
+                # or master who submits his own dissertation ('examini submittit Ernestus Antonius Nicolai Medicinae
+                # Doctor')
+                e['role'], e['basis'] = 'praeses', 'title'
+                has_pr = True
+                continue
             if cat_rs and not votes[i] & {'named-respondent', 'plural-respondent', 'future-respondent'}:
                 continue
+            if named and i not in named and 'plural-respondent' not in votes[i]:
+                continue        # 'quam Georgius Keithus propugnat': a verb alone, where another is named respondent
             e['role'], e['basis'] = 'respondent', 'title'
             e['named'] = i in named          # 'respondente N.', 'A. et R. N.'
+    # 'quem ipso praeside', 'sub eiusdem praesidio': the author named at the head of the record presides
+    if not has_pr and re.search(r'\b(ipso|eodem|eiusdem)\s+praesid\w*|\bpraesid\w*\s+(ipso|eodem)\b', text):
+        for e in people:
+            if '100' in e['tags'] and open_(e):
+                e['role'], e['basis'] = 'praeses', 'title'
+                has_pr = True
+                break
     # 3. bracketed statements in the edition's other records ('[Praes.:] Johann Arn. Friderici. [Resp.:] J. W. Eichhorn')
     for other in raws[1:]:
         br = bracket_roles(other, people)
@@ -1492,7 +1667,8 @@ def life(dates):
 def fits_life(dates, y, role):
     born, died = life(dates)
     min_age = 18 if role == 'praeses' else 11
-    return (born is None or born <= y - min_age) and (died is None or died >= y - 1)
+    max_age = 50 if role == 'respondent' else 999        # a respondent of over fifty is a namesake, as a rule
+    return (born is None or y - max_age <= born <= y - min_age) and (died is None or died >= y - 1)
 
 # unify people across editions: a name-only entry takes the GND identity of the one GND person with the same name
 def fore_tokens(name):
@@ -1519,7 +1695,7 @@ for e in editions:
     for p in e['p']:
         if p['g']:
             continue
-        cands = gnd_by_name.get(ntext(p['n'])) or set()
+        cands = {k for k in gnd_by_name.get(ntext(p['n'])) or set() if fits_life(gnd_name[k][1], e['y'], p['r'])}
         if len(cands) != 1:
             pf = name_prefixes(p['n'])
             cands = gnd_by_pref.get(pf, set()) if len(pf[0]) >= 4 and len(pf[1]) >= 3 else set()
@@ -1589,11 +1765,14 @@ for e in editions:
     if reject:
         dropped_records.append((e['id'], y, reject, e['st'][:70]))
         continue
+    promotion = re.search(r'\bpro (licentia|gradu)\b|\binaugural|\bdoctora', ntext(e['t'] + ' ' + e['c']))
     for p in e['p']:
         born, died = life(p['d'])
         young = born and ((p['r'] == 'respondent' and born > y - 11) or (p['r'] == 'praeses' and born > y - 18))
+        # a respondent of over fifty (over sixty for a doctorate) is a namesake of the man the GND link names
+        old = born and p['r'] == 'respondent' and p['b'] in ('catalogue', 'title', 'printed') and born < y - (60 if promotion else 50)
         dead = died and died < y - 1 and p['r'] in ('praeses', 'respondent')
-        if young or dead:
+        if young or dead or old:
             if p['r'] == 'respondent' and dead and p['b'] in ('entry', 'career'):
                 p['r'], p['b'] = 'honoured or mentioned', 'catalogue'
                 demoted += 1
@@ -1607,20 +1786,54 @@ print('records dropped on life-date evidence', len(dropped_records))
 for x in dropped_records: print('   ', x)
 print('GND links dropped as namesakes', dropped_links, '; dead persons demoted from respondent', demoted)
 
+def psig(p):
+    """A participant by name, whether or not his record carries a GND link ('Strauch, Carl Gustav' in two records)."""
+    a, b = name_prefixes(p['n'])
+    return (a, b[:3])
+
+def resolve_roles(head, others):
+    """Where the records of one disputation disagree on who presided, the stronger evidence decides: the catalogue's
+    statement of the roles, then the title-page formula, then the order of the catalogue's entries."""
+    rank = ['catalogue', 'title', 'printed', 'career', 'entry', '']
+    best = {}
+    for e in [head] + others:
+        for p in e['p']:
+            if p['r'] in ('praeses', 'respondent'):
+                b = rank.index(p['b']) if p['b'] in rank else len(rank)
+                if psig(p) not in best or b < best[psig(p)][0]:
+                    best[psig(p)] = (b, p['r'], p['b'])
+    for p in head['p']:
+        if psig(p) in best and p['r'] in ('praeses', 'respondent'):
+            p['r'], p['b'] = best[psig(p)][1], best[psig(p)][2]
+
 # one disputation printed in several editions or issues (distinct VD16 numbers, same year, title and participants)
 def ed_key(e):
-    parts = tuple(sorted(p['k'] for p in e['p'] if p['r'] in ('praeses', 'respondent')))
+    parts = tuple(sorted(psig(p) for p in e['p'] if p['r'] in ('praeses', 'respondent')))
     return (e['y'], ntext(e['st'])[:60], parts) if parts else None
 groups = collections.defaultdict(list)
 for e in editions:
     k = ed_key(e)
     if k:
         groups[k].append(e)
+def parts_differ(a, b):
+    """Two parts of one numbered series ('dissertatio 1', 'dissertatio 2'), whatever else they share."""
+    oa, ob = ordinals(a['t']), ordinals(b['t'])
+    return any(oa.get(k) and ob.get(k) and not (oa[k] & ob[k]) for k in ORD_KEYS)
 merged_away = set()
+clusters = []
 for k, grp in groups.items():
     if len(grp) < 2:
         continue
     grp.sort(key=lambda e: (not e['vd'], -len(e['p']), -len(e['t'])))
+    by_part = []
+    for e in grp:
+        c = next((c for c in by_part if not any(parts_differ(x, e) for x in c)), None)
+        if c is None:
+            by_part.append([e])
+        else:
+            c.append(e)
+    clusters += [c for c in by_part if len(c) > 1]
+for grp in clusters:
     head = grp[0]
     for e in grp[1:]:
         head['vd'] = sorted(set(head['vd']) | set(e['vd']), key=vd_sort)
@@ -1635,6 +1848,7 @@ for k, grp in groups.items():
             head['pr'] += ' / ' + e['pr']
         head['ek'] |= e['ek']
         merged_away.add(id(e))
+    resolve_roles(head, grp[1:])
 editions = [e for e in editions if id(e) not in merged_away]
 # promotion disputations with many respondents, whose editions name them a little differently ('Langenvoit',
 # 'Langvoit'): same year, title and praeses, and nearly the same respondents
@@ -1677,7 +1891,10 @@ print('editions merged into multi-edition disputations', len(merged_away))
 GENERIC = set('''theses thesium thesibus disputatio disputationis disputationes disputationum themata theoremata positiones
     propositiones assertiones assertio conclusiones quaestiones quaestio axiomata aphorismi problema exercitatio sequentes
     quas quam quae quibus eius eorum earum eiusque earumque item atque deque sive seu contra aduersus iuxta secundum
-    praeside respondente publice collegio academia disputandas disputandum propositae'''.split())
+    praeside respondente publice collegio academia disputandas disputandum propositae
+    dissertatio dissertationem dissertatione dissertationis inauguralis inauguralem inaugurali iuridica iuridicam iuridico
+    theologica theologicam medica medicam philosophica philosophicam historica historicam politica politicam academica
+    academicam solennis solemnis publica publicam exercitationem disquisitio disquisitionem'''.split())
 def subject_words(t):
     return {w for w in ntext(t).split() if len(w) > 3 and w not in GENERIC and not re.fullmatch(r'[iuxlc]+|\d+', w)}
 groups = collections.defaultdict(list)
@@ -1685,7 +1902,8 @@ for e in editions:
     pr = tuple(sorted(p['k'] for p in e['p'] if p['r'] == 'praeses'))
     rs = tuple(sorted(p['k'] for p in e['p'] if p['r'] == 'respondent'))
     if pr and rs:
-        groups[(e['y'], pr, rs)].append(e)
+        # the same two men, whichever way round one record reads their roles, and with or without a GND link
+        groups[(e['y'], tuple(sorted(psig(p) for p in e['p'] if p['r'] in ('praeses', 'respondent'))))].append(e)
 dup_away = set()
 for grp in groups.values():
     if len(grp) < 2:
@@ -1698,7 +1916,7 @@ for grp in groups.values():
             if id(b) in dup_away:
                 continue
             oa, ob = ordinals(a['t']), ordinals(b['t'])
-            if any(oa.get(k) and ob.get(k) and not (oa[k] & ob[k]) for k in ('d', 'p', 'l', 'e', 'n')):
+            if any(oa.get(k) and ob.get(k) and not (oa[k] & ob[k]) for k in ORD_KEYS):
                 continue
             wa, wb = subject_words(a['st']), subject_words(b['st'])
             small = min(wa, wb, key=len)
@@ -1723,9 +1941,167 @@ for grp in groups.values():
                 a['fac'], a['fb'] = b['fac'], b['fb']
             if b['vd']:
                 a['ek'] |= b['ek']
+            resolve_roles(a, [b])
             dup_away.add(id(b))
 editions = [e for e in editions if id(e) not in dup_away]
 print('the same disputation catalogued under different titles, merged', len(dup_away))
+
+# records of one disputation that the passes above leave apart:
+#  - records that share a VD number (an edition and its issues or variants: 'VD18 11474106' and 'VD18 11474106-003'),
+#    with the same men and the same subject, whatever the length of the title;
+#  - the same praeses and respondent in the same year, with the same subject words, where both records carry VD
+#    numbers and the titles are short ('De Haemorrhagiis', 'Dissertatio Inauguralis Medica, De Haemorrhagiis');
+#  - the same praeses and respondent one to three years apart, where the catalogues date the print differently
+#    ('De temperamento' 1659 and 1661), with titles all but identical;
+#  - the same praeses in the same year, one record without the respondent, with titles all but identical.
+# Ordinal numbers that differ ('Disp. quarta', 'Disp. quinta') keep records apart in every case.
+def absorb(a, b):
+    a['vd'] = sorted(set(a['vd']) | set(b['vd']), key=vd_sort)
+    a['vp'] = {**b['vp'], **a['vp']}
+    a['rp'] = min(a['rp'], b['rp']) if a['rp'] and b['rp'] else None
+    a['ppn'] += [x for x in b['ppn'] if x not in a['ppn']]
+    have = {l['u'] for l in a['l']}
+    a['l'] += [l for l in b['l'] if l['u'] not in have]
+    sigs = {psig(p) for p in a['p']}
+    for p in b['p']:
+        if psig(p) in sigs:
+            continue
+        # the praeses or respondent the other record spells differently ('Mencke'/'Mencken', 'Loss'/'Lossius'): one man
+        twin = next((q for q in a['p'] if p['r'] in ('praeses', 'respondent') and q['r'] == p['r'] and akin_name(q['n'], p['n'])), None)
+        if twin:
+            if not twin['g'] and p['g']:
+                twin['k'], twin['n'], twin['g'], twin['d'] = p['k'], p['n'], p['g'], p['d']
+            continue
+        a['p'].append(p)
+    if not a['fac'] and b['fac']:
+        a['fac'], a['fb'] = b['fac'], b['fb']
+    a['ek'] |= b['ek']
+    resolve_roles(a, [b])
+def word_akin(x, y):
+    """One word in two spellings or cases: 'tumoribus'/'tvmoribvs', 'artuum'/'artvvm', 'phthisi'/'phtisi', 'casus'/'casum',
+    and 'summae' run together with the word before it ('quisummae')."""
+    if x[:5] == y[:5]:
+        return True
+    n = min(len(x), len(y))
+    if n >= 5 and ((x[:n - 1] == y[:n - 1] and abs(len(x) - len(y)) <= 2) or x in y or y in x):
+        return True
+    return n >= 4 and difflib.SequenceMatcher(None, x, y).ratio() >= 0.85     # 'atra'/'astra'
+def subject_match(a, b, strict):
+    # word stems, so that the cases of a title page ('Logomachiam caute tractandam') and of a catalogue's heading
+    # ('Logomachia caute tractanda') agree; 'vv' read as 'w' in ntext is 'uu' in a Latin word ('Artvvm')
+    def ordered(t):
+        out, seen = [], set()
+        sw = subject_words(t)
+        for w in ntext(t).split():
+            if w in sw:
+                w = w.replace('w', 'uu')
+                if w[:5] not in seen:          # one word for each stem: 'evangelica' and 'evangel.' count once
+                    seen.add(w[:5])
+                    out.append(w)
+        return out
+    la, lb = ordered(a['st']), ordered(b['st'])
+    if not la and not lb:
+        # 'De spe' and 'Disputatio Iuridica De Spe': nothing but short words once the generic ones are set aside
+        rest = lambda t: [w for w in ntext(t).split() if w not in GENERIC]
+        return bool(rest(a['st'])) and rest(a['st']) == rest(b['st'])
+    small, large = sorted((la, lb), key=len)
+    if not small:
+        return False
+    cont = sum(1 for w in small if any(word_akin(w, v) for v in large)) / len(small)
+    if strict:
+        stem = lambda ws: {w[:5] if len(w) > 5 else w for w in ws}
+        return cont == 1 and difflib.SequenceMatcher(None, ' '.join(sorted(stem(la))), ' '.join(sorted(stem(lb)))).ratio() >= 0.85
+    if cont == 1 or (len(small) > 4 and cont >= 0.75):
+        return True
+    # in a title of four words or fewer, a word may be missing only where the others agree letter for letter: 'Ecloga
+    # Evangelica in Festo Johannis' and 'Ecologa Evangelica Fest. Trinitatis' are two disputations of one series
+    exact = sum(1 for w in small if any(w[:5] == v[:5] for v in large)) / len(small)
+    return len(small) >= 3 and exact >= 0.75
+def ordinals_differ(a, b):
+    oa, ob = ordinals(a['t']), ordinals(b['t'])
+    return any(oa.get(k) and ob.get(k) and not (oa[k] & ob[k]) for k in ORD_KEYS)
+participants = lambda e: {psig(p) for p in e['p'] if p['r'] in ('praeses', 'respondent')}
+roles_of = lambda e, r: {psig(p) for p in e['p'] if p['r'] == r}
+def compatible(a, b):
+    """The same men, or one record lacking a man the other names; not two different praesides or respondents."""
+    pa, pb = participants(a), participants(b)
+    if pa and pb and (pa <= pb or pb <= pa):
+        return True
+    return not any(roles_of(a, r) and roles_of(b, r) and not roles_of(a, r) & roles_of(b, r) for r in ('praeses', 'respondent'))
+def akin_name(x, y):
+    """Two spellings of one surname: 'Hartleb'/'Hartleben', 'Eckard'/'Eckhart', 'Lotz'/'Lots'; not 'Eberlin'/'Weber' or
+    'Schultes'/'Schaller'."""
+    x, y = ntext(surname(x)), ntext(surname(y))
+    return bool(x) and bool(y) and (x[:4] == y[:4] or (x[:1] == y[:1] and difflib.SequenceMatcher(None, x, y).ratio() >= 0.75))
+def akin_men(a, b):
+    """Records of one VD number may spell a man differently ('Hartleb'/'Hartleben', 'Kintsch, Georg Christoph'/'Kintsch,
+    Johann Georg Christoph'): no role held by different men in the two."""
+    for r in ('praeses', 'respondent'):
+        na = [p['n'] for p in a['p'] if p['r'] == r]
+        nb = [p['n'] for p in b['p'] if p['r'] == r]
+        if na and nb and not any(akin_name(x, y) for x in na for y in nb):
+            return False
+    return True
+# one praeses and one respondent, as each record of a single disputation names them (not the respondents of a series
+# gathered under one praeses)
+one_each = lambda e: len(roles_of(e, 'praeses')) == 1 and len(roles_of(e, 'respondent')) == 1
+vd_root = lambda v: re.sub(r'-\d{3}$', '', v)
+# a series that one praeses and respondent began and continued ('Collationem ... instituent' in 1709, '...
+# continuabunt' in 1711) is two disputations, however alike the titles
+SERIES = re.compile(r'\b(instituent|instituet|instituit|instituunt|continuabunt|continuabit|continuat|continuant|continuatio|'
+                    r'continuationem|continuatione|absoluent|absoluet|concludent|concludet|prosequentur|prosequetur|perget|pergent)\b')
+series = lambda e: {m.group(1)[:7] for m in SERIES.finditer(ntext(e['t']))}
+rep_away = set()
+def try_merge(a, b, strict):
+    if id(a) in rep_away or id(b) in rep_away or a is b or ordinals_differ(a, b) or not subject_match(a, b, strict):
+        return
+    if series(a) != series(b):
+        return
+    if a['u'] != b['u']:
+        return
+    if ntext(a['t']).startswith('non ') != ntext(b['t']).startswith('non '):
+        return          # 'Sufficit' and 'Non sufficit' (1698): two disputations, each answering the other
+    head, tail = sorted((a, b), key=lambda e: (not e['vd'], -len(e['p']), -len(e['t'])))
+    if abs(a['y'] - b['y']) > 3:
+        head, tail = sorted((a, b), key=lambda e: e['y'])      # a later edition of the same theses: the first print's year
+    absorb(head, tail)
+    rep_away.add(id(tail))
+by_root = collections.defaultdict(list)
+for e in editions:
+    for v in e['vd']:
+        by_root[vd_root(v)].append(e)
+for grp in by_root.values():
+    grp = list({id(e): e for e in grp}.values())
+    for i, a in enumerate(grp):
+        for b in grp[i + 1:]:
+            if compatible(a, b) or akin_men(a, b):
+                # an edition and its issues; an edition reissued under the same VD number years later only with
+                # the title all but identical
+                try_merge(a, b, strict=abs(a['y'] - b['y']) > 3)
+by_men = collections.defaultdict(list)
+for e in editions:
+    if roles_of(e, 'praeses') and roles_of(e, 'respondent') and id(e) not in rep_away:
+        by_men[tuple(sorted(participants(e)))].append(e)
+for grp in by_men.values():
+    grp.sort(key=lambda e: e['y'])
+    for i, a in enumerate(grp):
+        for b in grp[i + 1:]:
+            if b['y'] - a['y'] > 3:
+                break
+            try_merge(a, b, strict=b['y'] != a['y'])
+by_praeses = collections.defaultdict(list)
+for e in editions:
+    if roles_of(e, 'praeses') and id(e) not in rep_away:
+        by_praeses[(e['y'], tuple(sorted(roles_of(e, 'praeses'))))].append(e)
+for grp in by_praeses.values():
+    for i, a in enumerate(grp):
+        for b in grp[i + 1:]:
+            if bool(roles_of(a, 'respondent')) != bool(roles_of(b, 'respondent')):
+                try_merge(a, b, strict=True)
+            elif one_each(a) and one_each(b) and participants(a) != participants(b) and akin_men(a, b):
+                try_merge(a, b, strict=False)       # the respondent spelled two ways: 'Reineck'/'Reineccius', 'Lotz'/'Lots'
+editions = [e for e in editions if id(e) not in rep_away]
+print('repeated records of one disputation, merged', len(rep_away))
 
 
 # final pass: one entry per person within a disputation
@@ -1764,6 +2140,63 @@ for e in editions:
             q['k'], q['n'], q['g'], q['d'] = p['k'], p['n'], p['g'], p['d']
     e['p'] = out
 print('duplicate person entries merged within disputations', deduped)
+
+# Latin and German forms of one man brought together by the merging ('Schumann, Ernst Christian' and 'Schumann,
+# Ernestus Christianus'), in the same role: one entry. Brothers ('Johann Christoph' and 'Johann Friedrich') stay apart.
+for e in editions:
+    out = []
+    for p in e['p']:
+        if p['r'] in ('praeses', 'respondent'):
+            q = next((q for q in out if q['r'] == p['r'] and psig(q) == psig(p) and psig(p)[0] and psig(p)[1]
+                      and fores_agree(fore_tokens(q['n']), fore_tokens(p['n']))), None)
+            if q:
+                if not q['g'] and p['g']:
+                    q['k'], q['n'], q['g'], q['d'] = p['k'], p['n'], p['g'], p['d']
+                deduped += 1
+                continue
+        out.append(p)
+    e['p'] = out
+
+# career evidence after the merging: a man recorded as respondent who presides over other disputations in these
+# years, against a recorded praeses who presides over none until years later, was the praeses ('fundamenta sacrae
+# coenae ... vindicata a Christophoro Heinrico Loebero'); not where the catalogue states the roles or the title page
+# names the respondent, nor at a doctorate, where a former praeses may respond
+presided = collections.defaultdict(list)
+for e in editions:
+    for p in e['p']:
+        if p['r'] == 'praeses':
+            presided[p['k']].append((e['y'], id(e)))
+swapped_late = 0
+for e in editions:
+    P = [p for p in e['p'] if p['r'] == 'praeses']
+    R = [p for p in e['p'] if p['r'] == 'respondent']
+    if len(P) != 1 or len(R) != 1:
+        continue
+    p, q = P[0], R[0]
+    if 'catalogue' in (p['b'], q['b']) or q.get('nr') or re.search(r'\bpro (licentia|gradu)\b|\binaugural|\bdoctora', ntext(e['t'] + ' ' + e['c'])):
+        continue
+    y = e['y']
+    qy = [yy for yy, i in presided[q['k']] if i != id(e)]
+    py = [yy for yy, i in presided[p['k']] if i != id(e)]
+    if sum(1 for yy in qy if abs(yy - y) <= 10) >= 2 and any(yy < y for yy in qy) and not any(yy < y + 4 for yy in py):
+        p['r'], p['b'], q['r'], q['b'] = 'respondent', 'career', 'praeses', 'career'
+        swapped_late += 1
+print('roles corrected from career evidence after merging', swapped_late)
+
+# after the merging, a GND link whose dates do not fit the role the man now has belongs to a namesake
+unlinked = 0
+for e in editions:
+    y = e['y']
+    promotion = re.search(r'\bpro (licentia|gradu)\b|\binaugural|\bdoctora', ntext(e['t'] + ' ' + e['c']))
+    for p in e['p']:
+        if not p['g'] or p['r'] not in ('praeses', 'respondent'):
+            continue
+        born, died = life(p['d'])
+        if (died and died < y - 1) or (born and p['r'] == 'praeses' and born > y - 18) or \
+           (born and p['r'] == 'respondent' and (born > y - 11 or born < y - (60 if promotion else 50))):
+            p['k'] = 'n' + ntext(p['n']); p['g'] = ''; p['d'] = ''
+            unlinked += 1
+print('GND links of namesakes dropped after merging', unlinked)
 
 # respondents named on the title page but not recorded in the catalogue record (functions defined above)
 added = upgraded = linked = 0
@@ -1864,6 +2297,92 @@ for e in editions:
                 p['r'] = 'honoured or mentioned'
                 also_named += 1
 print('contributors reclassified as also named (dead, or author of the source text)', also_named)
+
+# roles corrected by hand from the title page (pipeline/corrections.tsv): for the edition that contains the PPN, each
+# 'Surname=role' sets that man's role; a surname (or 'Surname, Forename') is matched to the start of the recorded name.
+# 'Surname=role@GND' also links the man to the GND record the title page shows him to be, where the catalogue linked a
+# namesake; a link whose dates do not fit the corrected role is dropped
+corr_path = HERE / 'corrections.tsv'
+CORRECTIONS = []
+if corr_path.exists():
+    with open(corr_path, encoding='utf-8') as fh:
+        CORRECTIONS = [row for row in csv.reader(fh, delimiter='\t') if row and not row[0].startswith('#') and row[0] != 'ppn']
+def apply_corrections(first):
+    """Applied once, and again after the records the corrections make alike have been joined, so that the joining does
+    not undo them; entries dropped the first time are not looked for the second."""
+    corrected, unmatched = 0, []
+    by_ppn = {x: e for e in editions for x in e['ppn']}
+    gnd_dates = {p['g']: p['d'] for e in editions for p in e['p'] if p['g']}
+    gnd_names = {p['g']: p['n'] for e in editions for p in e['p'] if p['g']}
+    for row in CORRECTIONS:
+        e = by_ppn.get(row[0].strip())
+        if not e:
+            unmatched.append(row[0]); continue
+        for part in row[1].split(';'):
+            if '=' not in part:
+                continue
+            who, role = (x.strip() for x in part.split('=', 1))
+            role, _, gnd = (x.strip() for x in role.partition('@'))
+            if role == 'drop' and not first:
+                continue
+            hits = [p for p in e['p'] if ntext(p['n']).startswith(ntext(who))]
+            if gnd and not first:
+                hits = hits or [p for p in e['p'] if p['g'] == gnd]
+            if len(hits) != 1 or role not in ('praeses', 'respondent', 'dedicatee', 'contributor', 'editor', 'honoured or mentioned', 'drop') \
+                    or (gnd and gnd not in gnd_dates):
+                unmatched.append(row[0] + ' ' + who); continue
+            p = hits[0]
+            if role == 'drop':
+                e['p'].remove(p)          # the same man as another entry of the record, under a second name or GND record
+                corrected += 1
+                continue
+            p['r'], p['b'] = role, 'title'
+            if gnd:
+                p['k'], p['g'], p['d'], p['n'] = 'g' + gnd, gnd, gnd_dates[gnd], gnd_names[gnd]
+            born, died = life(p['d'])
+            y = e['y']
+            if p['g'] and role in ('praeses', 'respondent') and ((died and died < y - 1) or (born and role == 'praeses' and born > y - 18)
+                                                                or (born and role == 'respondent' and not y - 60 <= born <= y - 11)):
+                p['k'], p['g'], p['d'] = 'n' + ntext(p['n']), '', ''
+            corrected += 1
+    return corrected, unmatched
+corrected, unmatched = apply_corrections(True)
+print('roles corrected by hand', corrected, '; not applied', unmatched)
+# a second look for repeated records, now that the hand corrections have set the men of some records right: the same
+# praeses and respondent in the same year, with the same subject
+rep_away = set()
+by_root = collections.defaultdict(list)
+for e in editions:
+    for v in e['vd']:
+        by_root[vd_root(v)].append(e)
+for grp in by_root.values():
+    grp = list({id(e): e for e in grp}.values())
+    for i, a in enumerate(grp):
+        for b in grp[i + 1:]:
+            if compatible(a, b) or akin_men(a, b):
+                try_merge(a, b, strict=abs(a['y'] - b['y']) > 3)
+by_men = collections.defaultdict(list)
+for e in editions:
+    if roles_of(e, 'praeses') and roles_of(e, 'respondent') and id(e) not in rep_away:
+        by_men[(e['y'], tuple(sorted(participants(e))))].append(e)
+for grp in by_men.values():
+    for i, a in enumerate(grp):
+        for b in grp[i + 1:]:
+            try_merge(a, b, strict=False)
+by_praeses = collections.defaultdict(list)
+for e in editions:
+    if roles_of(e, 'praeses') and roles_of(e, 'respondent') and id(e) not in rep_away:
+        by_praeses[(e['y'], tuple(sorted(roles_of(e, 'praeses'))))].append(e)
+for grp in by_praeses.values():
+    for i, a in enumerate(grp):
+        for b in grp[i + 1:]:
+            if one_each(a) and one_each(b) and participants(a) != participants(b) and akin_men(a, b):
+                try_merge(a, b, strict=False)
+editions = [e for e in editions if id(e) not in rep_away]
+print('repeated records joined after the hand corrections', len(rep_away))
+again = apply_corrections(False)
+if again[1]:
+    print('hand corrections not found again after joining', again[1])
 
 # identifiers for VD17 and VD18 editions: the lowest number, a VD18 issue under its edition's base number unless
 # another disputation shares that number (the parts of a numbered series)

@@ -1,0 +1,116 @@
+# Roles corrected by hand, from the title page. Columns: a PPN of the edition; Surname=role pairs separated by ';'
+# (roles: praeses, respondent, dedicatee, contributor, editor, honoured or mentioned; 'drop' removes a second entry for
+# a man already in the record; 'role@GND' links the man to that GND record); the evidence.
+ppn	roles	evidence
+1091315132	Theodoricus=praeses; Mylius=respondent	Collegium criminale of Petrus Theodoricus, professor of law
+110176970X	Wedel=praeses; Rottenberger=respondent	'Diaeta literatorum sub tutela Georgii Wolffgangi Wedelii ... a Iohanne Rottenberger proposita'
+536332010	Wedel=praeses; Rottenberger=respondent	'Diaeta literatorum sub tutela Georgii Wolffgangi Wedelii ... a Iohanne Rottenberger proposita'
+1103374702	Gerhard=praeses; Molan=respondent	'moderamine Dn. Iohannis Ernesti Gerhardi'
+536247285	Gerhard=praeses; Molan=respondent	'moderamine ... Dn. Iohannis Ernesti Gerhardi, Doctoris Theologi'
+113466303X	Wernsdorf=praeses; Borning=honoured or mentioned	'respondens Io. Martinus Oppelt': Wernsdorf presides; Borning is not the respondent
+114597645X	Stock=praeses; Haumann=respondent	'Ioh. Bartholomaeo Haumann respondente'
+1145976824	Stock=praeses; Haumann=respondent	'Ioh. Bartholomaeo Haumann respondente'
+1149177551	Aurbach=praeses; Berger=honoured or mentioned	'exponet praeses M. Christianus Guilelmus Aurbachius, respondente Ioanne Ulischio'
+1382330057	Reusner=praeses; Hoppius=respondent	Jeremias Reusner, professor of law, presides over this series
+536491089	Schelwig=praeses; Neitzschitz=respondent	Samuel Schelwig presides over this series of political disputations
+536491135	Schelwig=praeses; Neitzschitz=respondent	Samuel Schelwig presides over this series of political disputations
+092049818	Schröter=praeses; Greiner=respondent	'sub tutamine Dn. Ernesti Friderici Schröter ... Johann Wilhelm Greiner, Autor'
+536644802	Olearius=praeses; Dimpel=respondent	'M. Ioh. Gottfridus Olearius ... Ioh. Iacob Dimpelius': the master presides
+536662355	Crause=praeses; Sutorius, Johann=respondent; Johann Wilhelm=honoured or mentioned	Inaugural dissertation under Rudolf Wilhelm Crause, defended by 'Joannes Christophorus Schuster' (Sutorius); the duke is rector
+536664412	Martini=praeses; Vehr=respondent	Jakob Martini's 'Exercitationes nobiles peri tes psyches'
+536214905	Mülpfort=praeses; Kather=respondent	'Wolfgangus Wertherus Muelpfort iurium doctor praeses, Casparus Kather Hallensis respondens'
+092038611	Wendeler=praeses; Conradi=respondent	Michael Wendeler presides; Conradi was nineteen
+1140448382	Weller=praeses; Fischer=respondent	Jacob Weller, professor of Hebrew, presides
+092041132	Roth=praeses; Hildebrand=respondent	'M. Iacobus Christophorus Roth praeses, Ioachimus Hildebrandus respondens'
+1103520598	Barth=honoured or mentioned	'Consul vere consul ... Zacharias Barthius consul': the subject, not the respondent
+1091115966	Neuenhan=praeses; Ditmar=respondent	Heinrich Neuenhan, professor of law, presides
+1092756787	Beier=praeses; Gellert=respondent	Adrian Beier, professor of law, presides
+1144988241	Grawer=praeses; Legdaeus=respondent	Albert Grawer, professor of theology, presides
+092301290	Reusner=praeses; Albhardt=respondent	Inaugural disputation of Albhardt under Jeremias Reusner
+1128346753	Prüschenk=praeses; Mühlpfort=respondent	Inaugural disputation of Mühlpfort under Prüschenk von Lindenhofen
+1144980518	Chladni=praeses; Nau=honoured or mentioned	'adversus P. Mich. Nau Soc. Ies. ... proponunt praeses M. Martinus Chladni et respondens Michael Töröek'
+1145019951	Klausing=praeses; Krag=respondent	Heinrich Klausing presides over the moral disputations of these years
+1146821093	Wendeler=praeses; Beringer=respondent	Michael Wendeler's series of astronomical disputations
+1148639926	Calov=honoured or mentioned	'publicae disquisitioni sistit M. Iohann Clodius': Calov is named, not the respondent
+1352432773	Frenzel=praeses; Bug=honoured or mentioned	'quam praeses M. Simon Frid. Frenzelius, respondente Adamo Schmidio'
+092200443	Rolfinck=praeses; Nester=respondent	Inaugural disputation of Nester under Werner Rolfinck
+53539795X	Weller, Jacob=honoured or mentioned	'Iacobi Welleri ... spicilegium quaestionum': the author of the text, not the respondent
+535941277	Neuenhan=praeses; Mietzlaff, Bernhard=respondent; Merckelbach=contributor	'praeside Henrico Nehanio U.I.D. ... proponit Bernhardus a Mietzlaff'; Merckelbach is named only in the record of the whole series
+535713487	Ungepauer=praeses; Höflich=respondent	Erasmus Ungepauer, professor of law, presides
+092007961	Calov=praeses; Meisner=respondent	'praeside seniore ... respondebit M. Iohannes Georgius Meisner'
+091976561	Schröter=praeses; Friderici=respondent	Inaugural disputation under Ernst Friedrich Schröter
+092228518	Wächtler=praeses; Güntz=respondent	'ostendunt ac defendunt M. Christophorus Iacobus Waechtler ... Godofredus Guenzius'
+535616708	Calov=honoured or mentioned	'Metaphysica divina D. Abrahami Calovii': the author of the text, not the respondent
+535867913	Richter=praeses; Philippi=respondent	Inaugural disputation under Christoph Philipp Richter
+535805330	Strauch=praeses; Scultetus=respondent	Aegidius Strauch presides
+1133048730	Sennert=praeses; Gregorii=respondent	'De febribus disputatio 3 ... suscipiet Victorinus Gregorii', in Daniel Sennert's series
+1126811629	Prüschenk=praeses; Pöhler=respondent	Inaugural disputation under Prüschenk von Lindenhofen
+53713817X	Nottnagel=praeses; Engenhagen=respondent	Christoph Nottnagel, professor of mathematics, presides
+549922733	Wendeler=praeses; Engenhagen=respondent	Michael Wendeler's series of meteorological disputations
+549922865	Wendeler=praeses; Nichtewitz=respondent	Michael Wendeler's series of meteorological disputations
+549944117	Wendeler=praeses; Hutten=respondent	Michael Wendeler's series of meteorological disputations
+565471627	Gottwald=praeses; Babius=respondent	Gottwald presides over the series of logical disputations
+091997275	Opitz=praeses; Ernesti=respondent	Heinrich Opitz's series 'Psalmodias Davidicae exercitatio'
+537243976	Franck=praeses; Glück=respondent	Georg Franck von Franckenau, professor of medicine, presides
+092339654	Horneius=honoured or mentioned	'Conradi Horneii ... disputationes ethicae decem': the author of the text
+766209792	Arumäus=praeses; Hagen=respondent	'Dn. Dominici Arumaei ... disputationum ... secunda'
+76621012X	Arumäus=praeses; Hagen=respondent	'Dn. Dominici Arumaei ... disputationum feudalium secunda'
+766363759	Arumäus=praeses; Hedemann=respondent	'Dn. Dominici Arumaei ... disputationum feudalium sexta'
+767468074	Riemer=praeses; Hedemann=respondent	'ab Dn. Valentino Riemero sub praesidio eiusdem auctoris'
+411951947	Burisius=praeses; Nuppenau=respondent	'Ioannes Buris praes., Io. Zacharias Nuppenau resp.'
+1148092498	Albus=honoured or mentioned	'e R. Ioseph Albo': the medieval author, not the respondent
+1128820404	Baldinger=praeses; Strauß=respondent	'Caroli Friderici Strauss medicinae doctorandi ... pro gradu doctoris'
+241408784	Tietz=praeses; Scheibner=respondent	Johann Daniel Titius, professor, presides
+223487074	Weidler=praeses; Westerholt=respondent	Johann Friedrich Weidler, professor of mathematics, presides
+058128972	August=honoured or mentioned; Wagener=praeses; Mühlau=respondent	'sub auspiciis rectoris ... Friderici Augusti': the prince is rector
+567549585	Schroeter=honoured or mentioned	'auctoritate et iussu magnif. Dn. Rectoris ... Ioannis Schroteri': the rector
+567669262	Heider=praeses; Bleier=respondent	'tueri conabitur M. Wolfgangus Heider, respondente Petro Pleiero'
+568227913	Huber=praeses; Praetorius=respondent	'D. Samuele Hubero ... praeside, Ioachimus Praetorius ... respondens'
+567533034	Libavius=praeses; Rosthius=respondent	'Andrea Libavio ... praeside ... respondere conabitur Nicolaus Rhostius'
+1111371067	Espich=praeses; Stubendorff=respondent	'theses a Valentino Espich Dresdense propositae, ad quas asserendas Iosephus Stubendorff Halensis'
+1128670739	Deutschmann=praeses@117633259; König=respondent	'Dn. Joh. Deutschmanns ... proponit M. Christian Adam König'; the catalogue's link names a namesake born in 1669
+308753895	Fibig=praeses; Klauwel=respondent	'Praesidente Godofredo Fibigio'; the bracketed '[Resp.:] Godofredus Fibig' repeats the praeses, and Georg Klauwel is the other man of the record
+098977628	Struve=praeses; Windheim=respondent	'patrocinante Dn. Georg Adamo Struven ... proponit ... Statz Harbordt von Wintheimb'
+092037089	Jäger=praeses; Schleichherr=respondent	'praeside M. Simone Friderico Iegern ... disputabit Iohannes Godofredus Schleicherus'
+1091295239	Bücher=praeses; Meisner=respondent	'a M. Friderico Christiano Buechero praeside, Ioh. Georg Meisnero Witteberg. respondente'
+092009662	Hoffmann=praeses; Heinsius=respondent	'examinandam sistunt M. Georgius Ieremias Hoffmannus Altorff. Nor., Andreas Heinsius Plau. Marchicus'
+098993933	Vogt=praeses; Sarnighausen=respondent; Sarnichhausen=respondent	'sistunt praeses M. Iohannes Voigt et Petrus Daniel Sarnichhausen Modra-Hungarus respondens'
+091933897	Zencker=praeses; Laubinger=respondent	'proponent M. Iohannes Georgius Zencker Schleiza-Variscus, Iohannes Laubinger Suobacensis'
+561440204	Tentzel=praeses; Ernesti=respondent	'praeside ... M. Wilhelmo Ernesto Tentzelio ... sistet Ioh. Christophorus Ernesti'
+1147807914	Deutschmann=praeses@117633259; Potsch=respondent	'Praeside ... Dn. Joh. Deutshmanno ... disputabit M. Christianus Potsch'
+535398913	Tilemann=praeses; Prassius=respondent	'a M. Henrico Tilemanno pastore et superintendente praeside, M. Georgio Prassio pastore Dothano respondente'
+535479727	Musaeus=praeses; Schumann=respondent	'submittit M. Iohannes Musaeus Longoprat. Thuringus et Michael Bartholomaeus Schumanus'
+61546002X	Fabricius=praeses; Eyssenwinner=respondent	'proponit M. Ioh. Georg Fabricius Norimbergensis, respondente Georgio Eisenbinner'
+114522069X	Nimptsch=praeses; Suevus=respondent	'publice proponunt M. Casparus Nimptsch Uratisl., Iohann Martin Suevus Annaemontanus'
+535958978	Büthner=praeses; Böhme=respondent	'sistunt M. Fridericus Buethnerus Siles., Michael Bohemus Hohnst. Misn. respondens'
+535993293	Deutschmann=praeses@117633259; Vollmar, Heinrich=respondent	'Dn. Johanne Deutschmann ... Praesidente ... submittit M. Henricus Vollmarus ... Autor & Respondens'
+536928274	Tilemann=praeses; Möbius=respondent	'a M. Henrico Tilemanno ... praeside, M. Michaele Moebio pastore in Gorschen respondente'
+537104801	Müller=praeses; Hesse=respondent	'proponunt M. Hieronymus Mueller praeses, Nicolaus Hesse'
+537147489	Müller=praeses; Alberti=respondent	'Iohannis Muelleri Silesi ... proponit Paullus Alberti'
+099013096	Pinggitzer=praeses; Rennemann=respondent	'Dn. Virgilio Pingitzero D. ... praeside ... proponit M. Henningus Rennemanus'
+85173233X	Schneider, Michael=praeses; Cunov=respondent	'subiicit M. Michael Schneider Betterfelda-Saxo et Iohannes Cunovius'
+091981832	Alexandri=praeses; Wernick, Samuel=respondent	'M. Caspare Alexandri praeside, Samuele Wernicio respondente'
+091930170	Petraeus=praeses; Kistner, Zacharias=respondent	'Aeschillo Petraeo Sueco ... praesidente ... rationem redditurus est Zacharias Kistnerus'
+091930235	Brunnemann=praeses; Gerhardt=respondent	'M. Iohannes Brunneman Colon. Marchicus praeses, Paulus Gerhardus Graffenhanio-Saxo resp.'
+091931010	Senff=praeses; Grad=respondent	'subiicit M. Samuel Senff ... respondente Georgio Gradio Soproniensi'
+092155308	Müller=praeses; Röttinger=respondent	'submittit M. Philippus Muellerus Sangerhusanus, Iohannes Christophorus Roetingerus'
+092155464	Smoller=praeses; Dresser=respondent	'M. Iohann Christianus Smoller Isnacensis Thuringus praeses, M. Noacho Dressero ... respondente'
+091958849	Seld, Johann Christoph=praeses; Seld, Johann Christian=respondent	'proposita a M. Iohanne Christophoro Seldio ... adiuncto, respondente Iohanne Christiano Seldio'
+092331742	Olearius=praeses; Teichmann=respondent	'M. Tilemanno Oleario Hala-Saxone praesidente, Iohanne Teichmanno ... respondente'
+092079628	Henricus=respondent; Kristof=contributor	'Sub praesidio M. Johannis Christophori Seldii ... proponit Willichius Henrici': the praeses is not in the catalogue record
+092085725	Schneider, Johann=praeses; Himmel=respondent	'proponit M. Iohannes Schneider Crimmizensis, respondente Francisco Uranio Isennacensi'
+092098177	Slevogt=praeses; Hoffmann=respondent	'praeside M. Paulo Slevogtio Vinariensi ... exhibet Iohannes Hoffmannus'
+64341200X	Heinzelmann=praeses; Etzler=respondent	'defendere conantur M. Iohannes Heinzelmanus Uratisl., Adamus Ezlerus'
+1048993272	Olearius=praeses; Luther=respondent	'M. Tilemanno Oleario Hallensi Sax. praeside, Iohannes Lutherus ... exhibet'
+536859795	Göchhausen=praeses; Hoffmann=respondent	'sub praesidio Samuelis Goechusii, Erasmus Hoffman Gotth.'
+561904405	Saalfeld=praeses; Brehme=respondent	'praeside Iohan. Georgio a Salveldt ... proponit Erasmus Georgius Bremius'
+387320326	Mayer=praeses; Schröder=respondent	'Jo. Frid. Mayerus praes.; Jo. Sebastianus Schröder resp.'
+1104473704	Bauer=contributor; Nacke=respondent	'respondens Dn. Christophorus Fridericus Nacke ... invitat Christianus Frider. Bauer'
+112584647X	Bauer=contributor	'respondens Iohannes Gottlob Ruhmer ... invitat Christianus Frider. Bauer': the respondent is not in the catalogue record
+1397820985	Bauer, Christian=contributor	'respondens George Lebrecht Fabricius ... invitat Christianus Frider. Bauer': the respondent is not in the catalogue record
+1397822627	Bauer, Christian=contributor	'respondens Christianus Martinus Brunn ... invitat Christianus Frider. Bauer': the respondent is not in the catalogue record
+1120922747	Hartmann=contributor; Diersch=respondent	'Johanni Paulo Diersch ... Sub Praesidio ... Johannis Godofredi Leonhardi ... Gratulatur Antonius Hartmann'
+198367007	Fahner=contributor; Müller=respondent	'Valentino Mullero medicinae doctorando ... Sub Praesidio ... Christian. Godofr. Gruner ... Gratulatur Ioann. Christophorus Fahner'
+1105910334	Brückner=contributor; Spalding=respondent	'Disputationis ... quam inauguralem vocant ... a ... Candidato Iohanne Davide Spalding ... propositae, nonnulla disserit': Brückner wrote the programme
+455932530	Bergen=respondent	'Deo Optimo Maximo praeside ... defendente partem priorem M. Abrahamo Rockenbach ..., posteriorem Sebastiano a Bergen': a licentiate disputation with two respondents
+171515900	Hoffmann, Johann=praeses; Hoffmannus=drop; Iselin=contributor; Euler=contributor	'Praeside Io. Guilielmo Hoffmanno ... publice edisseret Fridericus Guilielmus Sartorius': Iselin and Euler are named only in one library's record (13508394X), as other persons, and 'Hoffmannus, Jo. Guilielmus' is the praeses under a second GND record
